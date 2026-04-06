@@ -3,6 +3,7 @@ package test.android.biometrics
 import android.content.Context
 import android.os.Bundle
 import android.security.keystore.KeyProperties
+import android.util.Log
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
@@ -20,6 +21,7 @@ internal class MainActivity : ComponentActivity() {
         val cipher = Cipher.getInstance("$algorithm/$blocks/$paddings")
         cipher.init(Cipher.ENCRYPT_MODE, key)
         val encrypted = cipher.doFinal(expected)
+        Log.d("[Main]", "encrypted:size: ${encrypted.size}")
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
